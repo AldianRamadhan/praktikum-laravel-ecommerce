@@ -1,49 +1,39 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Kategori</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+@extends('layouts.app')
 
-<div class="container mt-5">
+@section('content')
 
-    <h2>Tambah Kategori</h2>
+<div class="card">
+    <div class="card-header">Tambah Kategori Baru</div>
 
-    @if($errors->any())
-        <div class="alert alert-danger">
-            @foreach($errors->all() as $error)
-                <div>{{ $error }}</div>
-            @endforeach
-        </div>
-    @endif
+    <div class="card-body">
 
-    <form action="{{ route('categories.store') }}" method="POST">
+        <form action="{{ route('categories.store') }}" method="POST">
+            @csrf
 
-        @csrf
+            <div class="mb-3">
+                <label class="form-label">Nama Kategori</label>
 
-        <div class="mb-3">
-            <label class="form-label">Nama Kategori</label>
+                <input type="text" name="name"
+                       class="form-control @error('name') is-invalid @enderror"
+                       value="{{ old('name') }}">
 
-            <input type="text" name="name"
-                   class="form-control"
-                   value="{{ old('name') }}" required>
-        </div>
+                @error('name')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
-        <button type="submit" class="btn btn-success">
-            Simpan
-        </button>
+            <button type="submit" class="btn btn-primary">
+                Simpan Kategori
+            </button>
 
-        <a href="{{ route('categories.index') }}"
-           class="btn btn-secondary">
-            Kembali
-        </a>
+            <a href="{{ route('categories.index') }}"
+               class="btn btn-secondary">
+                Batal
+            </a>
 
-    </form>
+        </form>
 
+    </div>
 </div>
 
-</body>
-</html>
+@endsection

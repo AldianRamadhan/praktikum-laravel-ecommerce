@@ -1,78 +1,77 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Produk</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+@section('content')
 
-<div class="container mt-5">
+<div class="card">
+    <div class="card-header">Tambah Produk Baru</div>
 
-    <h2>Tambah Produk</h2>
+    <div class="card-body">
 
-    @if($errors->any())
-        <div class="alert alert-danger">
-            @foreach($errors->all() as $error)
-                <div>{{ $error }}</div>
-            @endforeach
-        </div>
-    @endif
+        <form action="{{ route('products.store') }}" method="POST">
+            @csrf
 
-    <form action="{{ route('products.store') }}" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Nama Produk</label>
+                <input type="text" name="name"
+                       class="form-control @error('name') is-invalid @enderror"
+                       value="{{ old('name') }}">
 
-        @csrf
+                @error('name')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Nama Produk</label>
-            <input type="text" name="name"
-                   class="form-control"
-                   value="{{ old('name') }}" required>
-        </div>
+            <div class="mb-3">
+                <label class="form-label">Deskripsi</label>
+                <textarea name="description"
+                          class="form-control">{{ old('description') }}</textarea>
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Deskripsi</label>
-            <textarea name="description"
-                      class="form-control">{{ old('description') }}</textarea>
-        </div>
+            <div class="mb-3">
+                <label class="form-label">Harga</label>
+                <input type="number" name="price"
+                       class="form-control @error('price') is-invalid @enderror"
+                       value="{{ old('price') }}" step="0.01">
 
-        <div class="mb-3">
-            <label class="form-label">Harga</label>
-            <input type="number" name="price"
-                   class="form-control"
-                   value="{{ old('price') }}"
-                   min="0" step="0.01" required>
-        </div>
+                @error('price')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Kategori</label>
-            <select name="category_id" class="form-select" required>
-                <option value="">Pilih Kategori</option>
+            <div class="mb-3">
+                <label class="form-label">Kategori</label>
 
-                @foreach($categories as $category)
-                    <option value="{{ $category->id }}"
-                        {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
+                <select name="category_id"
+                        class="form-select @error('category_id') is-invalid @enderror">
 
-            </select>
-        </div>
+                    <option value="">Pilih Kategori</option>
 
-        <button type="submit" class="btn btn-success">
-            Simpan
-        </button>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->id }}"
+                            {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
 
-        <a href="{{ route('products.index') }}"
-           class="btn btn-secondary">
-            Kembali
-        </a>
+                </select>
 
-    </form>
+                @error('category_id')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
+            <button type="submit" class="btn btn-primary">
+                Simpan Produk
+            </button>
+
+            <a href="{{ route('products.index') }}"
+               class="btn btn-secondary">
+                Batal
+            </a>
+
+        </form>
+
+    </div>
 </div>
 
-</body>
-</html>
+@endsection
